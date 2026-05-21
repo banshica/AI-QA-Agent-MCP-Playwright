@@ -1,0 +1,35 @@
+# Environment
+.env
+.env.local
+venv/
+.venv/
+env/
+ENV/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.coverage
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Test outputs
+screenshots/
+reports/
+*.html
+*.mp4
+
+# Playwright
+.playwright/

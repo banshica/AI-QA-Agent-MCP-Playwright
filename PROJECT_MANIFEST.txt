@@ -1,0 +1,70 @@
+PROJECT MANIFEST - AI QA Agent using MCP + Playwright + Python
+================================================================
+
+## Core Modules
+- agents/
+  - planner.py      - Convert natural language to JSON execution plans
+  - executor.py     - Execute plan steps using MCP tools
+  
+- mcp_server/
+  - browser_tools.py - Playwright wrapper with MCP-style interface
+
+- utils/
+  - logger.py       - Centralized logging utility
+
+## Entry Points
+- app.py            - Interactive CLI application
+- demo.py           - Demonstration script with usage examples
+
+## Tests
+- tests/
+  - test_planner.py - Tests for plan generation
+  - test_executor.py - Tests for plan execution
+
+## Configuration
+- requirements.txt  - Python dependencies
+- .env              - Runtime configuration (OPENAI_API_KEY)
+- .env.example      - Configuration template
+- pytest.ini        - Pytest settings
+- .gitignore        - Git ignore patterns
+- README.md         - Complete documentation
+
+## CI/CD
+- .github/workflows/ci.yml - GitHub Actions workflow
+
+## Generated Directories (created at runtime)
+- screenshots/      - Failure screenshots
+- reports/          - Execution HTML reports
+- .pytest_cache/    - Pytest cache
+
+## Key Dependencies
+- playwright>=1.40.0  - Browser automation
+- pytest>=7.0.0       - Testing framework
+- python-dotenv>=1.0.0 - Environment configuration
+- openai>=1.0.0       - Optional AI planning
+- allure-pytest>=2.9.45 - Reporting
+
+## Quick Commands
+# Install dependencies
+python -m pip install -r requirements.txt
+python -m playwright install
+
+# Run interactive app
+python app.py
+
+# Run tests
+pytest -v
+
+# Run demo
+python demo.py
+
+# CI/CD (GitHub)
+Automatically runs on push/PR to main branch
+
+## Status: PRODUCTION READY
+- Planner: Fully functional (fallback + AI-ready)
+- Executor: Fully functional (step execution + error handling)
+- MCP Tools: Complete (8 tools implemented)
+- Tests: 2 passing tests included
+- CI/CD: GitHub Actions workflow ready
+- Documentation: Comprehensive README included
