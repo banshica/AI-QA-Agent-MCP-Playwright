@@ -15,11 +15,11 @@ LOG = get_logger("executor")
 
 
 class Executor:
-    def __init__(self, output_dir: str = None):
+    def __init__(self, output_dir: str = None, headless: bool = True):
         self.output_dir = Path(output_dir or os.getcwd())
         (self.output_dir / "screenshots").mkdir(parents=True, exist_ok=True)
         (self.output_dir / "reports").mkdir(parents=True, exist_ok=True)
-        self.browser = BrowserTools(headless=True)
+        self.browser = BrowserTools(headless=headless)
 
     def execute_plan(self, plan: Dict[str, Any]) -> Dict[str, Any]:
         result = {"steps": [], "status": "passed", "errors": []}

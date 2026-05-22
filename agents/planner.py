@@ -21,9 +21,9 @@ class Planner:
 
         if "login" in nl:
             steps.append({"action": "open_page", "value": "https://opensource-demo.orangehrmlive.com/"})
-            steps.append({"action": "fill", "selector": "input#txtUsername", "value": "Admin"})
-            steps.append({"action": "fill", "selector": "input#txtPassword", "value": "admin123"})
-            steps.append({"action": "click", "selector": "input#btnLogin"})
+            steps.append({"action": "fill", "selector": "input[placeholder=\"Username\"]", "value": "Admin"})
+            steps.append({"action": "fill", "selector": "input[placeholder=\"Password\"]", "value": "admin123"})
+            steps.append({"action": "click", "selector": "button.orangehrm-login-button"})
 
         if "search" in nl and "employee" in nl:
             steps.append({"action": "click", "selector": "#menu_pim_viewPimModule"})

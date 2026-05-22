@@ -117,7 +117,7 @@ print(plan)
 #   ]
 # }
 
-executor = Executor()
+executor = Executor(headless=False)  # Set headless=False to see browser
 result = executor.execute_plan(plan)
 print(result["status"])  # "passed" or "failed"
 ```
@@ -138,11 +138,11 @@ All tools are available through `BrowserTools` class:
 ```python
 from mcp_server.browser_tools import BrowserTools
 
-tools = BrowserTools(headless=True)
+tools = BrowserTools(headless=False)  # Set to False to see the browser
 tools.launch()
-tools.open_page("https://example.com")
-tools.fill("input#username", "admin")
-tools.click("button#login")
+tools.open_page("https://example.com", timeout=30000)  # Enhanced with networkidle wait
+tools.fill("input#username", "admin", timeout=10000)  # Auto-waits for selector
+tools.click("button#login", timeout=10000)  # Auto-waits for selector
 tools.take_screenshot("screenshot.png")
 dom = tools.extract_dom()
 text = tools.get_text("h1")
@@ -153,15 +153,16 @@ tools.close()
 
 ### Available Actions
 
-- `open_page(url)` - Navigate to URL
-- `click(selector)` - Click element by CSS selector
-- `fill(selector, text)` - Fill text input
+- `launch()` - Initialize browser with video recording enabled
+- `open_page(url, timeout=30000)` - Navigate to URL with networkidle wait
+- `click(selector, timeout=10000)` - Click element by CSS selector (auto-waits)
+- `fill(selector, text, timeout=10000)` - Fill text input (auto-waits)
 - `take_screenshot(path)` - Capture screenshot
 - `extract_dom()` - Get page HTML content
 - `wait(seconds)` - Wait/sleep
 - `navigate(url)` - Navigate (alias for open_page)
 - `get_text(selector)` - Extract text content
-- `close_browser()` - Close browser
+- `close()` - Close browser
 
 ## Planner Examples
 
@@ -242,9 +243,27 @@ OPENAI_API_KEY=sk-...    # Optional: Enable AI-based planning
 ### Playwright Configuration
 
 Edit `mcp_server/browser_tools.py` to change:
-- `headless=True/False` - Run browser visibly
+- `headless=True/False` - Run browser visibly (or pass as parameter to Executor)
 - `record_video_dir` - Store execution videos
 - Browser choice - Chromium, Firefox, WebKit
+
+### Executor Configuration
+
+```python
+# Show browser during execution
+executor = Executor(headless=False)
+
+# Specify output directory for reports/screenshots
+executor = Executor(output_dir="./custom_output", headless=False)
+```
+
+## Recent Improvements (Latest Update)
+
+- **Enhanced Selector Waiting**: `click()` and `fill()` now automatically wait for selectors
+- **Better Network Handling**: `open_page()` now waits for `networkidle` state
+- **Configurable Timeouts**: All tools support customizable timeout parameters
+- **Flexible Browser Control**: `Executor` now accepts `headless` parameter for interactive testing
+- **Updated Selectors**: Improved OrangeHRM selector compatibility for better test reliability
 
 ## Future Enhancements
 

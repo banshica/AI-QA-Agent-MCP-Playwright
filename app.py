@@ -11,7 +11,7 @@ def main():
     print("Generated Plan:")
     print(json.dumps(plan, indent=2))
     
-    ex = Executor(output_dir=os.path.dirname(__file__))
+    ex = Executor(output_dir=os.path.dirname(__file__), headless=False)
     result = ex.execute_plan(plan)
     print("\nExecution Result:")
     print(json.dumps(result, indent=2))

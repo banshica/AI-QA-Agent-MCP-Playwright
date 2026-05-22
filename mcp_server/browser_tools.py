@@ -21,19 +21,21 @@ class BrowserTools:
         self.context = self.browser.new_context(record_video_dir=str(Path.cwd() / "reports"))
         self.page = self.context.new_page()
 
-    def open_page(self, url: str):
+    def open_page(self, url: str, timeout: int = 30000):
         if not self.page:
             raise RuntimeError("Browser not launched")
-        self.page.goto(url)
+        self.page.goto(url, timeout=timeout, wait_until="networkidle")
 
     def click(self, selector: str, timeout: int = 10000):
         if not self.page:
             raise RuntimeError("Browser not launched")
+        self.page.wait_for_selector(selector, timeout=timeout)
         self.page.click(selector, timeout=timeout)
 
-    def fill(self, selector: str, text: str, timeout: int = 5000):
+    def fill(self, selector: str, text: str, timeout: int = 10000):
         if not self.page:
             raise RuntimeError("Browser not launched")
+        self.page.wait_for_selector(selector, timeout=timeout)
         self.page.fill(selector, text, timeout=timeout)
 
     def take_screenshot(self, path: str):

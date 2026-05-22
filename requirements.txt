@@ -1,5 +1,16 @@
+# AI QA Agent Requirements
+# Core automation framework
 playwright>=1.40.0
+
+# Testing framework
 pytest>=7.0.0
+
+# Environment configuration
 python-dotenv>=1.0.0
+
+# Optional: AI-based planning
 openai>=1.0.0
+
+# Advanced reporting
 allure-pytest>=2.9.45
+
